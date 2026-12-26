@@ -5721,6 +5721,29 @@ body[data-page="profesor"] .ph-contact-desc { max-width: 40ch; line-height: 1.65
 body[data-page="profesor"] .ph-section-title,
 body[data-page="profesor"] .ph-title-second { text-wrap: balance; }
 
+/* ── Pie y página de privacidad ── */
+.ph-footer-legal {
+  margin-left: 14px;
+  padding: 10px 6px;
+  color: #A8A5A0;
+  text-decoration: none;
+}
+.ph-footer-legal:hover { color: #F5F4F2; }
+.ph-legal .ph-nav { position: static; }
+.ph-legal .ph-nav-brand { opacity: 1; pointer-events: auto; }
+.ph-legal-back { padding: 10px 0; font-size: 0.9rem; font-weight: 600; color: #D4A574; text-decoration: none; }
+.ph-legal-back:hover { color: #F5F4F2; }
+.ph-legal-body { padding-top: 56px; padding-bottom: 96px; color: #B8B5AF; line-height: 1.7; }
+.ph-legal-body > * { max-width: 66ch; }
+.ph-legal-body h1 { margin-bottom: 18px; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; color: #F5F4F2; }
+.ph-legal-body h2 { margin: 38px 0 10px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.015em; color: #F5F4F2; }
+.ph-legal-body p + p, .ph-legal-body ul + p { margin-top: 12px; }
+.ph-legal-body ul { padding-left: 20px; }
+.ph-legal-body li + li { margin-top: 8px; }
+.ph-legal-body strong { color: #F5F4F2; }
+.ph-legal-body a { color: #D4A574; text-underline-offset: 3px; }
+.ph-legal-body .ph-legal-date { margin-top: 44px; font-size: 0.88rem; color: #8F8C87; }
+
 /* ── Foco de teclado visible en toda la página ── */
 body[data-page="profesor"] a:focus-visible,
 body[data-page="profesor"] button:focus-visible { outline: 2px solid #D4A574; outline-offset: 4px; }
