@@ -4499,7 +4499,6 @@ body[data-page="profesor"] .ph-about-photo img {
   height: min(620px, calc(100vh - 170px));
   object-fit: cover;
   object-position: 50% 25%;
-  filter: saturate(0.85) brightness(0.92);
 }
 /* Con sitio suficiente, la sección se queda fija mientras el texto se ilumina */
 @media (min-width: 901px) and (min-height: 700px) {
