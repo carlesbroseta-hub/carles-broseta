@@ -5717,7 +5717,6 @@ body[data-page="profesor"] .ph-contact-desc { max-width: 40ch; line-height: 1.65
   transition: color 0.2s;
 }
 .ph-social:hover { color: #F5F4F2; }
-.ph-form-note { margin: 16px 0 0; font-size: 0.82rem; line-height: 1.5; color: #8F8C87; }
 
 body[data-page="profesor"] .ph-section-title,
 body[data-page="profesor"] .ph-title-second { text-wrap: balance; }
