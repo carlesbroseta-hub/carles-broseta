@@ -3,11 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carles Broseta Garcia — Profesor de Música</title>
+  <title>Carles Broseta Garcia — Profesor de Música y trombonista</title>
+  <meta name="description" content="Profesor de Música y trombonista. Formado en la Folkwang de Essen y con experiencia en seis orquestas de Alemania y Noruega. Conoce mis proyectos de aula y escríbeme." />
+  <link rel="canonical" href="https://carlesbroseta.web.app/" />
+  <meta name="theme-color" content="#0E0E10" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/icon-48.png" />
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png" />
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, LinkedIn) -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://carlesbroseta.web.app/" />
+  <meta property="og:title" content="Carles Broseta Garcia — Profesor de Música y trombonista" />
+  <meta property="og:description" content="Del atril al aula: mi trayectoria en orquestas europeas y los proyectos que hago en clase." />
+  <meta property="og:image" content="https://carlesbroseta.web.app/assets/img/og-carles-broseta.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Carles Broseta tocando el trombón" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Carles Broseta Garcia",
+    "url": "https://carlesbroseta.web.app/",
+    "image": "https://carlesbroseta.web.app/assets/img/og-carles-broseta.jpg",
+    "jobTitle": "Profesor de Música y trombonista",
+    "alumniOf": ["Folkwang Universität der Künste", "Conservatorio Superior de Música de Alicante"],
+    "sameAs": ["https://www.instagram.com/carlesbroseta.music/"]
+  }
+  </script>
+
+  <link rel="preload" as="image" href="assets/img/cbg-hero-trombon.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=20261108b" />
+  <link rel="stylesheet" href="styles.css?v=20261226a" />
 </head>
 <body data-page="profesor">
 
@@ -15,6 +47,7 @@
        NAV
   ════════════════════════════════════════════════════ -->
   <nav class="ph-nav" id="ph-nav">
+    <a href="#inicio" class="ph-nav-brand">Carles <span>Broseta</span></a>
     <div class="ph-nav-links">
       <a href="#sobre-mi" class="ph-nav-link">Sobre mí</a>
       <a href="#trayectoria" class="ph-nav-link">Trayectoria</a>
@@ -29,7 +62,21 @@
       </div>
       <div class="ph-ihb-dot"></div>
     </a>
+    <button type="button" class="ph-burger" id="ph-burger" aria-expanded="false" aria-controls="ph-menu" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
   </nav>
+
+  <!-- Menú a pantalla completa (móvil y tableta) -->
+  <div class="ph-menu" id="ph-menu">
+    <a href="#sobre-mi" class="ph-menu-link">Sobre mí</a>
+    <a href="#trayectoria" class="ph-menu-link">Trayectoria</a>
+    <a href="#proyectos" class="ph-menu-link">Proyectos</a>
+    <a href="#contacto" class="ph-menu-link">Contacto</a>
+    <a href="https://www.instagram.com/carlesbroseta.music/" class="ph-menu-social" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+
+  <main>
 
   <!-- ════════════════════════════════════════════════════
        HERO
@@ -86,22 +133,17 @@
   <section class="ph-about" id="sobre-mi">
     <div class="ph-container ph-about-grid">
 
-      <div class="ph-about-left reveal">
+      <figure class="ph-about-photo reveal">
+        <img src="assets/img/cbg-orquesta.webp" width="960" height="1200" loading="lazy"
+             alt="Carles Broseta tocando el trombón en la sección de metales de una orquesta" />
+      </figure>
+
+      <div class="ph-about-body reveal">
         <span class="ph-section-tag">Sobre mí</span>
         <h2 class="ph-section-title ph-about-title">
-          La música transforma personas.<br/>
+          La música transforma personas.
           <span class="ph-title-second">La educación hace que perdure.</span>
         </h2>
-        <div class="ph-about-avatar">
-          <img src="assets/img/cbg-logo.png" class="ph-avatar-logo" alt="CBG" />
-          <div>
-            <div class="ph-avatar-name">Carles <span style="color:#D4A574">Broseta</span> Garcia</div>
-            <div class="ph-avatar-role">Profesor de Música · Valencia</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ph-about-right reveal">
         <p class="ph-about-text ph-about-lead">
           Soy Carles Broseta, profesor de Música en secundaria y trombonista con formación orquestal.
         </p>
@@ -114,6 +156,13 @@
           Apuesto por un aprendizaje activo basado en <strong>proyectos con sentido real</strong>,
           donde el alumno no solo estudia música, sino que la vive, la crea y crece a través de ella.
         </p>
+        <div class="ph-about-avatar">
+          <img src="assets/img/cbg-logo.webp" width="78" height="78" loading="lazy" class="ph-avatar-logo" alt="Logotipo CBG" />
+          <div>
+            <div class="ph-avatar-name">Carles <span style="color:#D4A574">Broseta</span> Garcia</div>
+            <div class="ph-avatar-role">Profesor de Música · Valencia</div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -130,6 +179,19 @@
         <h2 class="ph-section-title ph-title-light">Del atril al aula</h2>
       </div>
 
+      <div class="ph-duo">
+        <figure class="reveal">
+          <img src="assets/img/atril.webp" width="828" height="517" loading="lazy"
+               alt="Un trombón junto a un atril con partituras en una sala de conciertos" />
+          <figcaption>El atril</figcaption>
+        </figure>
+        <figure class="reveal">
+          <img src="assets/img/aula.webp" width="1200" height="750" loading="lazy"
+               alt="Aula de música vista desde el piano del profesor" />
+          <figcaption>El aula</figcaption>
+        </figure>
+      </div>
+
       <div class="ph-tl-bars">
 
         <div class="ph-tl-bar reveal">
@@ -140,11 +202,18 @@
             </svg>
             <span class="ph-tl-bar-label">Docencia</span>
           </div>
-          <p class="ph-tl-bar-text">
-            Actualmente soy profesor de Música en la etapa de secundaria. Llevo al aula la
-            disciplina y la exigencia técnica que adquirí como intérprete profesional, aplicadas
-            a la enseñanza diaria de la música en secundaria.
-          </p>
+          <div class="ph-tl-bar-text">
+            <p>
+              Doy clase de Trombón y Solfeo en tres escuelas de música y soy jefe de estudios en la de la
+              Unió Artística Musical d'Almàssera. Antes he sido profesor de Música en secundaria en dos
+              colegios de Valencia, trabajando por proyectos.
+            </p>
+            <p>
+              Llevo al aula la disciplina y la exigencia técnica que adquirí como intérprete profesional.
+              En 2025 presenté una comunicación en el V Seminario Internacional de Investigación en
+              Educación Musical.
+            </p>
+          </div>
         </div>
 
         <div class="ph-tl-bar reveal">
@@ -155,14 +224,14 @@
             </svg>
             <span class="ph-tl-bar-label">Formación</span>
           </div>
-          <p class="ph-tl-bar-text">
-            Grado Profesional de Música en el Conservatorio José Iturbi de Valencia, y Grado
-            Superior en el Conservatorio Superior de Música de Alicante con el profesor Félix
-            Herrero. Completé mi formación con el Máster en Interpretación Musical en la
-            Folkwang Universität der Künste (Essen, Alemania), bajo la tutela de Chris Houlding,
-            Rocco Rescigno y Gerald Klaunzer, y posteriormente con el Máster Universitario del
-            Profesorado de Secundaria, especialidad Música.
-          </p>
+          <div class="ph-tl-bar-text">
+            <ul class="ph-ledger">
+              <li><span class="ph-ledger-name">Máster Universitario del Profesorado de Secundaria</span><span class="ph-ledger-meta">Especialidad Música</span></li>
+              <li><span class="ph-ledger-name">Máster en Interpretación Musical</span><span class="ph-ledger-meta">Folkwang Universität der Künste, Essen (Alemania). Con Chris Houlding, Rocco Rescigno y Gerald Klaunzer</span></li>
+              <li><span class="ph-ledger-name">Grado Superior de Música</span><span class="ph-ledger-meta">Conservatorio Superior de Música de Alicante. Con Félix Herrero</span></li>
+              <li><span class="ph-ledger-name">Grado Profesional de Música</span><span class="ph-ledger-meta">Conservatorio José Iturbi, Valencia</span></li>
+            </ul>
+          </div>
         </div>
 
         <div class="ph-tl-bar reveal">
@@ -174,13 +243,20 @@
             </svg>
             <span class="ph-tl-bar-label">Experiencia orquestal</span>
           </div>
-          <p class="ph-tl-bar-text">
-            He colaborado como trombonista en orquestas y formaciones de referencia europea,
-            entre ellas la Kölner Symphoniker, la Bergen Nasjonale Opera, la Philharmonia
-            Frankfurt, la Orquesta Filarmónica de Essen, la Orquesta Filarmónica de Duisburg
-            y la Deutsche Oper am Rhein. Esta experiencia internacional me ha dado una
-            perspectiva exigente y real del oficio de músico, que hoy traslado al aula.
-          </p>
+          <div class="ph-tl-bar-text">
+            <p>
+              He colaborado como trombonista en seis orquestas de Alemania y Noruega. Esa experiencia me ha
+              dado una perspectiva exigente y real del oficio de músico, que hoy traslado al aula.
+            </p>
+            <ul class="ph-ledger">
+              <li><span class="ph-ledger-name">Kölner Symphoniker</span><span class="ph-ledger-meta">Colonia, Alemania</span><span class="ph-ledger-year">2024</span></li>
+              <li><span class="ph-ledger-name">Bergen Nasjonale Opera</span><span class="ph-ledger-meta">Bergen, Noruega</span><span class="ph-ledger-year">2024</span></li>
+              <li><span class="ph-ledger-name">Philharmonia Frankfurt</span><span class="ph-ledger-meta">Fráncfort, Alemania</span><span class="ph-ledger-year">2021–2024</span></li>
+              <li><span class="ph-ledger-name">Deutsche Oper am Rhein</span><span class="ph-ledger-meta">Düsseldorf y Duisburgo, Alemania</span><span class="ph-ledger-year">2022–2023</span></li>
+              <li><span class="ph-ledger-name">Orquesta Filarmónica de Essen</span><span class="ph-ledger-meta">Alemania</span><span class="ph-ledger-year">2022–2023</span></li>
+              <li><span class="ph-ledger-name">Orquesta Filarmónica de Duisburg</span><span class="ph-ledger-meta">Alemania</span><span class="ph-ledger-year">2022–2023</span></li>
+            </ul>
+          </div>
         </div>
 
         <div class="ph-tl-bar reveal">
@@ -193,14 +269,20 @@
             </svg>
             <span class="ph-tl-bar-label">Masterclasses y mentores</span>
           </div>
-          <p class="ph-tl-bar-text">
-            A lo largo de mi formación he recibido clases magistrales de algunos de los
-            trombonistas y directores más reconocidos del panorama internacional: David Rejano
-            (Los Angeles Philharmonic), Jörgen van Rijen (Real Concertgebouw), Ian Bousfield
-            (Hochschule der Künste Bern), Michael Mulcahy (Chicago Symphony Orchestra), Juan
-            Carlos Matamoros (Orquesta Nacional de España), Ximo Vicedo (Orquesta Sinfónica
-            de RTVE), entre otros.
-          </p>
+          <div class="ph-tl-bar-text">
+            <p>
+              He recibido clases magistrales de algunos de los trombonistas y directores más reconocidos
+              del panorama internacional, entre otros:
+            </p>
+            <ul class="ph-ledger ph-ledger--two">
+              <li><span class="ph-ledger-name">David Rejano</span><span class="ph-ledger-meta">Los Angeles Philharmonic</span></li>
+              <li><span class="ph-ledger-name">Jörgen van Rijen</span><span class="ph-ledger-meta">Real Concertgebouw</span></li>
+              <li><span class="ph-ledger-name">Ian Bousfield</span><span class="ph-ledger-meta">Hochschule der Künste Bern</span></li>
+              <li><span class="ph-ledger-name">Michael Mulcahy</span><span class="ph-ledger-meta">Chicago Symphony Orchestra</span></li>
+              <li><span class="ph-ledger-name">Juan Carlos Matamoros</span><span class="ph-ledger-meta">Orquesta Nacional de España</span></li>
+              <li><span class="ph-ledger-name">Ximo Vicedo</span><span class="ph-ledger-meta">Orquesta Sinfónica de RTVE</span></li>
+            </ul>
+          </div>
         </div>
 
       </div>
@@ -248,10 +330,10 @@
         </div>
 
         <!-- Posición 6: tarjeta "Ver más" integrada en el grid -->
-        <div class="ph-proj-card-more reveal" id="proj-more-card" role="button" tabindex="0" aria-label="Ver más proyectos">
-          <div class="ph-proj-more-icon">+</div>
-          <div class="ph-proj-more-text">Ver más proyectos</div>
-        </div>
+        <button type="button" class="ph-proj-card-more reveal" id="proj-more-card">
+          <span class="ph-proj-more-icon" aria-hidden="true">+</span>
+          <span class="ph-proj-more-text">Ver más proyectos</span>
+        </button>
 
         <!-- Proyectos extra: ocultos hasta clic -->
         <div class="ph-proj-card ph-proj-extra" style="--card-color:#0d9488">
@@ -298,7 +380,7 @@
 
       <!-- Mostrar menos (aparece al expandir) -->
       <div class="ph-proj-less-wrap" id="proj-less-wrap">
-        <button class="ph-proj-less-btn" id="proj-less-btn">↑ Mostrar menos</button>
+        <button type="button" class="ph-proj-less-btn" id="proj-less-btn">↑ Mostrar menos</button>
       </div>
     </div>
   </section>
@@ -314,7 +396,8 @@
         <h2 class="ph-section-title ph-title-light">En vídeo</h2>
       </div>
 
-      <!-- Galería acordeón: 5 paneles, el activo ocupa el 52%. De momento sin vídeos.
+      <!-- Galería acordeón: 5 paneles, el activo ocupa el 52%. De momento sin vídeos: quita la clase
+           is-soon (que la hace más baja) cuando añadas el primero.
            Para añadir uno, sustituye un panel .is-empty por esto (ID = el código del enlace de YouTube):
            <a class="ph-acc-item" style="--i:N" href="https://youtu.be/ID" target="_blank" rel="noopener"
               data-video="ID" data-title="Título" aria-label="Ver vídeo: Título">
@@ -327,7 +410,7 @@
                <span class="ph-acc-sub">Descripción breve.</span>
              </span>
            </a> -->
-      <div class="ph-acc" id="ph-acc">
+      <div class="ph-acc is-soon" id="ph-acc">
 
         <div class="ph-acc-item is-empty" style="--i:0" aria-hidden="true">
           <span class="ph-acc-vlabel">Próximamente</span>
@@ -386,6 +469,10 @@
         <p class="ph-contact-desc">
           Escríbeme directamente. Leo todos los mensajes, respondo lo antes posible.
         </p>
+        <a class="ph-social" href="https://www.instagram.com/carlesbroseta.music/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>
+          <span>@carlesbroseta.music</span>
+        </a>
       </div>
 
       <div class="ph-contact-right reveal">
@@ -418,6 +505,9 @@
               </div>
               <div class="ph-ihb-dot"></div>
             </button>
+            <p class="ph-form-note">
+              Solo usaré tu nombre y tu email para responderte. El mensaje se envía a través de Web3Forms.
+            </p>
             <p class="ph-form-status" id="msg-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -430,6 +520,8 @@
   <!-- ════════════════════════════════════════════════════
        FOOTER
   ════════════════════════════════════════════════════ -->
+  </main>
+
   <footer class="ph-footer">
     <div class="ph-container ph-footer-inner">
       <div class="ph-footer-copy">
@@ -437,9 +529,7 @@
       </div>
     </div>
   </footer>
-
-  <script defer src="lib/manifest.js?v=20260701"></script>
-  <script defer src="main.js?v=20261107j"></script>
+  <script defer src="main.js?v=20261226a"></script>
 
 </body>
 </html>

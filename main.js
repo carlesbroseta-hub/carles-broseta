@@ -1034,6 +1034,7 @@
     var name  = qs('.ph-name');
     var claim = qs('.ph-claim');
     if (!box || !name || !claim || box.dataset.typed) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     box.dataset.typed = '1';
 
     function split(root) {
@@ -1042,6 +1043,8 @@
       var nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(function (node) {
+        /* Los espacios entre líneas se conservan: sin ellos el nombre se lee "CarlesBrosetaGarcia" */
+        if (!node.nodeValue.trim()) return;
         var frag = document.createDocumentFragment();
         Array.from(node.nodeValue.replace(/\s+/g, ' ').trim()).forEach(function (ch) {
           var s = document.createElement('span');
@@ -1334,11 +1337,10 @@
       ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
-        var trigger = window.innerHeight * 0.62;
+        var trigger = window.innerHeight * 0.72;
         bars.forEach(function (bar) {
           var top = bar.getBoundingClientRect().top;
           if (top < trigger) bar.classList.add('tl-active');
-          else               bar.classList.remove('tl-active');
         });
       });
     }
@@ -1372,7 +1374,9 @@
     if (!allWords.length) return;
 
     // Empezar todas las palabras muy tenues
-    allWords.forEach(function (w) { w.style.opacity = '0.12'; });
+    var DIM = 0.22;
+    allWords.forEach(function (w) { w.style.opacity = DIM; });
+    var textBox = qs('.ph-about-body', section);
 
     // Actualizar iluminación al hacer scroll
     var ticking = false;
@@ -1381,24 +1385,99 @@
       ticking = true;
       requestAnimationFrame(function () {
         ticking = false;
-        var rect        = section.getBoundingClientRect();
-        var scrollRange = section.offsetHeight - window.innerHeight;
-        if (scrollRange <= 0) {
-          allWords.forEach(function (w) { w.style.opacity = '1'; });
-          return;
+        var vh = window.innerHeight;
+        var progress;
+        if (getComputedStyle(sticky).position === 'sticky') {
+          /* Termina al 85%: el texto queda completo un momento antes de seguir bajando */
+          progress = -section.getBoundingClientRect().top / (section.offsetHeight - vh) / 0.85;
+        } else {
+          /* Móvil: sin bloquear el scroll, se ilumina según entra en pantalla */
+          var r = textBox.getBoundingClientRect();
+          progress = (vh * 0.85 - r.top) / (r.height + vh * 0.15);
         }
-        var progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
-        var litIdx   = progress * allWords.length;
+        progress   = Math.max(0, Math.min(1, progress));
+        var litIdx = progress * allWords.length;
         allWords.forEach(function (w, i) {
           var delta = litIdx - i;
           w.style.opacity = delta >= 1 ? '1'
-            : delta > 0  ? String(0.12 + 0.88 * delta)
-            : '0.12';
+            : delta > 0  ? String(DIM + (1 - DIM) * delta)
+            : String(DIM);
         });
       });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
     onScroll(); // estado inicial
+  }
+
+  /* ── Menú móvil ── */
+  function initMobileMenu() {
+    var btn  = qs('#ph-burger');
+    var menu = qs('#ph-menu');
+    if (!btn || !menu) return;
+    var focusables = [btn].concat(qsa('a', menu));
+
+    function toggle(open) {
+      menu.classList.toggle('is-open', open);
+      btn.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('ph-lock', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    }
+    btn.addEventListener('click', function () { toggle(!menu.classList.contains('is-open')); });
+    qsa('a', menu).forEach(function (a) { a.addEventListener('click', function () { toggle(false); }); });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', function (e) { if (e.matches) toggle(false); });
+    document.addEventListener('keydown', function (e) {
+      if (!menu.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { toggle(false); btn.focus(); }
+      if (e.key === 'Tab') {
+        var i = focusables.indexOf(document.activeElement) + (e.shiftKey ? -1 : 1);
+        e.preventDefault();
+        focusables[(i + focusables.length) % focusables.length].focus();
+      }
+    });
+  }
+
+  /* ── Menú: marca la sección en la que estás ── */
+  function initActiveLink() {
+    var links = qsa('.ph-nav-link');
+    var targets = links.map(function (l) { return qs(l.getAttribute('href')); });
+    function update() {
+      var line = window.innerHeight * 0.4, current = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) current = i; });
+      links.forEach(function (l, i) {
+        if (i === current) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+
+  /* ── Proyectos: cada tarjeta lleva al formulario con el mensaje empezado ── */
+  function initProjAsk() {
+    var field = qs('#msg-text'), contact = qs('#contacto'), nameField = qs('#msg-name');
+    if (!field || !contact) return;
+    var lastAuto = '';
+    qsa('.ph-proj-card').forEach(function (card) {
+      if (qs('.ph-proj-ask', card)) return;
+      var title = qs('.ph-proj-title', card).textContent;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ph-proj-ask';
+      b.textContent = 'Pregúntame por este proyecto';
+      b.setAttribute('aria-label', 'Pregúntame por el proyecto ' + title);
+      b.addEventListener('click', function () {
+        /* Nunca pisa lo que la persona ya haya escrito */
+        if (!field.value.trim() || field.value === lastAuto) {
+          lastAuto = 'Hola, Carles. Me gustaría saber más sobre el proyecto «' + title + '».';
+          field.value = lastAuto;
+          field.dispatchEvent(new Event('input'));
+        }
+        contact.scrollIntoView({ behavior: 'smooth' });
+        if (nameField) nameField.focus({ preventScroll: true });
+      });
+      card.appendChild(b);
+    });
   }
 
   /* ── Profesor Page ─────────────────────────────────── */
@@ -1407,6 +1486,9 @@
     safe(initHeroTyping, "initHeroTyping");
     safe(initProjStarBorder, "initProjStarBorder");
     safe(initVideoAccordion, "initVideoAccordion");
+    safe(initMobileMenu, "initMobileMenu");
+    safe(initActiveLink, "initActiveLink");
+    safe(initProjAsk, "initProjAsk");
     safe(initTrayReveal,  "initTrayReveal");
     safe(initAboutReveal, "initAboutReveal");
     safe(initReveals, "initReveals");
@@ -1416,9 +1498,9 @@
     /* Sticky nav: scrolled class */
     var nav = qs("#ph-nav");
     if (nav) {
-      window.addEventListener("scroll", function () {
-        nav.classList.toggle("ph-nav-scrolled", window.scrollY > 40);
-      }, { passive: true });
+      var navScrolled = function () { nav.classList.toggle("ph-nav-scrolled", window.scrollY > 40); };
+      window.addEventListener("scroll", navScrolled, { passive: true });
+      navScrolled();
     }
 
     /* Smooth anchor scroll */
@@ -1446,6 +1528,8 @@
       });
       if (moreCard) moreCard.style.display = "none";
       if (lessWrap) lessWrap.style.display = "block";
+      var first = qs(".ph-proj-appearing .ph-proj-ask");
+      if (first) first.focus({ preventScroll: true });
     }
 
     function showLess() {
@@ -1462,9 +1546,6 @@
 
     if (moreCard) {
       moreCard.addEventListener("click", showMore);
-      moreCard.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") showMore();
-      });
     }
     if (lessBtn) lessBtn.addEventListener("click", showLess);
 
