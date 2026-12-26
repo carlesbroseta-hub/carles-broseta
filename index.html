@@ -314,8 +314,19 @@
         <h2 class="ph-section-title ph-title-light">En vídeo</h2>
       </div>
 
-      <!-- Galería acordeón: 5 paneles, el activo ocupa el 52%. Para añadir un vídeo, convierte un
-           panel .is-empty en un <a> como los de Boomwhackers/Mascletà con su id de YouTube. -->
+      <!-- Galería acordeón: 5 paneles, el activo ocupa el 52%. De momento sin vídeos.
+           Para añadir uno, sustituye un panel .is-empty por esto (ID = el código del enlace de YouTube):
+           <a class="ph-acc-item" style="--i:N" href="https://youtu.be/ID" target="_blank" rel="noopener"
+              data-video="ID" data-title="Título" aria-label="Ver vídeo: Título">
+             <img class="ph-acc-img" src="https://img.youtube.com/vi/ID/maxresdefault.jpg" alt="" loading="lazy" />
+             <img class="ph-acc-fit" src="https://img.youtube.com/vi/ID/maxresdefault.jpg" alt="" loading="lazy" />
+             <span class="ph-acc-vlabel">Título</span>
+             <span class="ph-acc-body">
+               <span class="ph-acc-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+               <span class="ph-acc-title">Título</span>
+               <span class="ph-acc-sub">Descripción breve.</span>
+             </span>
+           </a> -->
       <div class="ph-acc" id="ph-acc">
 
         <div class="ph-acc-item is-empty" style="--i:0" aria-hidden="true">
@@ -326,33 +337,21 @@
           </span>
         </div>
 
-        <a class="ph-acc-item" style="--i:1" href="https://youtu.be/Tl0VryglcSo" target="_blank" rel="noopener"
-           data-video="Tl0VryglcSo" data-title="Boomwhackers" aria-label="Ver vídeo: Boomwhackers">
-          <img class="ph-acc-img" src="https://img.youtube.com/vi/Tl0VryglcSo/maxresdefault.jpg" alt="" loading="lazy" />
-          <img class="ph-acc-fit" src="https://img.youtube.com/vi/Tl0VryglcSo/maxresdefault.jpg" alt="" loading="lazy" />
-          <span class="ph-acc-vlabel">Boomwhackers</span>
+        <div class="ph-acc-item is-empty" style="--i:1" aria-hidden="true">
+          <span class="ph-acc-vlabel">Próximamente</span>
           <span class="ph-acc-body">
-            <span class="ph-acc-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M7 4.5v15l13-7.5z"/></svg>
-            </span>
-            <span class="ph-acc-title">Boomwhackers</span>
-            <span class="ph-acc-sub">Actividad de percusión corporal con tubos de colores.</span>
+            <span class="ph-acc-title">Próximamente</span>
+            <span class="ph-acc-sub">Nuevo vídeo en preparación.</span>
           </span>
-        </a>
+        </div>
 
-        <a class="ph-acc-item is-active" style="--i:2" href="https://youtu.be/JNJRGIt7lHQ" target="_blank" rel="noopener"
-           data-video="JNJRGIt7lHQ" data-title="Mascletà Musical" aria-label="Ver vídeo: Mascletà Musical">
-          <img class="ph-acc-img" src="https://img.youtube.com/vi/JNJRGIt7lHQ/maxresdefault.jpg" alt="" loading="lazy" />
-          <img class="ph-acc-fit" src="https://img.youtube.com/vi/JNJRGIt7lHQ/maxresdefault.jpg" alt="" loading="lazy" />
-          <span class="ph-acc-vlabel">Mascletà Musical</span>
+        <div class="ph-acc-item is-empty is-active" style="--i:2" aria-hidden="true">
+          <span class="ph-acc-vlabel">Próximamente</span>
           <span class="ph-acc-body">
-            <span class="ph-acc-play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M7 4.5v15l13-7.5z"/></svg>
-            </span>
-            <span class="ph-acc-title">Mascletà Musical</span>
-            <span class="ph-acc-sub">Proyecto de composición con percusión y efectos de sonido.</span>
+            <span class="ph-acc-title">Próximamente</span>
+            <span class="ph-acc-sub">Nuevo vídeo en preparación.</span>
           </span>
-        </a>
+        </div>
 
         <div class="ph-acc-item is-empty" style="--i:3" aria-hidden="true">
           <span class="ph-acc-vlabel">Próximamente</span>
