@@ -5625,6 +5625,7 @@ body[data-page="profesor"] .ph-tl-bar { padding: 32px; }
 body[data-page="profesor"] .ph-tl-bar-label { font-size: 1rem; }
 body[data-page="profesor"] .ph-tl-bar-text { min-width: 0; font-size: 1rem; line-height: 1.65; }
 .ph-tl-bar-text p { margin: 0 0 14px; max-width: 62ch; }
+.ph-tl-bar-text .ph-tl-lead { font-size: 1.25rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.015em; color: #F5F4F2; text-wrap: balance; }
 .ph-tl-bar-text > :last-child { margin-bottom: 0; }
 .ph-ledger { list-style: none; margin: 0; padding: 0; }
 .ph-tl-bar-text p + .ph-ledger { margin-top: 20px; }
